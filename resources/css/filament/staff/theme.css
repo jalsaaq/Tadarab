@@ -1,0 +1,36 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+@source '../../../../resources/views/components/**/*';
+
+/* saade/filament-fullcalendar — required for Filament Panels + Tailwind v4 */
+@import '../../../../vendor/saade/filament-fullcalendar/resources/css/filament-fullcalendar.css';
+@source '../../../../vendor/saade/filament-fullcalendar/resources/views/**/*.blade.php';
+
+/*
+ * FullCalendar ignores Filament ->colors() and defaults to Tailwind blue.
+ * Override to brand dark green.
+ */
+.fc .fc-button-primary {
+    background-color: #005952 !important;
+    border-color: #005952 !important;
+}
+
+.fc .fc-button-primary:hover {
+    background-color: #003d38 !important;
+    border-color: #003d38 !important;
+}
+
+.fc .fc-button-primary:not(:disabled).fc-button-active,
+.fc .fc-button-primary:not(:disabled):active {
+    background-color: #002d29 !important;
+    border-color: #002d29 !important;
+}
+
+/*
+ * Green buttons inherit dark body text; force white so labels stay readable.
+ */
+.fc .fc-button {
+    color: #ffffff !important;
+}

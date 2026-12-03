@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Hover transitions that survive SPA navigation */
+.filament-card, .fi-card, button, .filament-button, .fi-btn {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.filament-card:hover, .fi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px -5px rgba(0, 89, 82, 0.12), 0 8px 10px -6px rgba(0, 89, 82, 0.1) !important;
+}
+
+button:hover, .filament-button:hover, .fi-btn:hover {
+    transform: scale(1.02);
+}
+
+button:active, .filament-button:active, .fi-btn:active {
+    transform: scale(0.98);
+}
+
+/* Remove default html/body gap above the header */
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Dark sidebar — override Filament Slate/blue tint */
+html.dark .fi-sidebar {
+    background-color: #09090b !important;
+}
+
+html.dark .fi-sidebar-header {
+    background-color: #09090b !important;
+}
+
+/* Dark mode background — locked to top so .fi-topbar never drops */
+html.dark body {
+    background-image: url('/images/login_bg_dark.png') !important;
+    background-size: cover !important;
+    background-position: center top !important;
+    background-attachment: fixed !important;
+}
+
+html.dark .fi-topbar {
+    margin-top: 0 !important;
+    top: 0 !important;
+}
+
+html.dark body::before {
+    background-image: url('/images/login_bg_dark.png') !important;
+    background-size: cover !important;
+    background-position: center top !important;
+}
+
+/* Hide nprogress — Tadarab loader is the only indicator */
+#nprogress {
+    display: none !important;
+}
+
+/* Prevent light+dark logos stacking during SPA theme class lag */
+.fi-logo-light {
+    display: block;
+}
+
+.dark .fi-logo-light {
+    display: none !important;
+}
+
+.fi-logo-dark {
+    display: none !important;
+}
+
+.dark .fi-logo-dark {
+    display: block !important;
+}
